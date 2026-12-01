@@ -7,7 +7,92 @@
   <meta name="theme-color" content="#0c0f16">
   <title>albane.xyz — استوديو ASCII</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0f16;
+      --surface: #141923;
+      --surface-2: #1c2331;
+      --border: #2b3549;
+      --accent: #ff3f00;
+      --accent-hover: #e23700;
+      --text: #f3f5fa;
+      --muted: #9aa5bc;
+      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(255, 63, 0, 0.1), transparent 35rem),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+    .container { width: min(1240px, calc(100% - 28px)); margin: 0 auto; padding: 20px 0 36px; }
+    .header, .brand, .preview-top, .actions, .footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .header { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .brand { justify-content: flex-start; font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+    .logo { display: block; width: 36px; height: 36px; flex: 0 0 36px; }
+    .badge { padding: 4px 10px; border: 1px solid rgba(255, 63, 0, 0.35); border-radius: 999px; background: rgba(255, 63, 0, 0.14); color: #ff7747; font-size: 0.75rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 335px minmax(0, 1fr); align-items: start; gap: 20px; }
+    .card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+    .dropzone { display: grid; min-height: 125px; place-items: center; gap: 6px; padding: 14px; border: 1.5px dashed #3d4b66; border-radius: 12px; background: var(--surface-2); text-align: center; cursor: pointer; transition: 0.15s ease; }
+    .dropzone:hover, .dropzone.dragover, .dropzone:focus-within { border-color: var(--accent); background: rgba(255, 63, 0, 0.07); }
+    .dropzone small, .field label, .field .label { color: var(--muted); }
+    .dropzone small { font-size: 0.75rem; }
+    #file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .file-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 0.78rem; }
+    .file-meta strong { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
+    .field { display: grid; gap: 6px; margin-top: 14px; }
+    .field label, .field .label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+    .field span.val { color: var(--text); font-family: var(--mono); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    select, input[type="text"] { width: 100%; min-height: 38px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font: inherit; }
+    input[type="text"] { font-family: var(--mono); }
+    .checkbox-row { display: flex; min-height: 38px; align-items: center; justify-content: space-between; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); font-size: 0.84rem; cursor: pointer; }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .preview-top { margin-bottom: 12px; }
+    .dims { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font: 0.76rem var(--mono); }
+    .stage { display: grid; min-height: 380px; max-height: 62vh; overflow: auto; place-items: center; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: #07090d; }
+    .placeholder { max-width: 280px; color: var(--muted); text-align: center; }
+    .placeholder strong { display: block; margin-bottom: 4px; color: var(--text); }
+    #ascii-output { margin: auto; direction: ltr; text-align: left; white-space: pre; font: 8px/0.78 var(--mono); user-select: text; }
+    .actions { flex-wrap: wrap; margin-top: 14px; }
+    #status { margin: 0; color: var(--muted); font-size: 0.8rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { min-height: 38px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text); font: 650 0.82rem var(--sans); cursor: pointer; transition: 0.15s ease; }
+    button:hover:not(:disabled) { background: #252f42; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.ghost { width: 100%; margin-top: 12px; background: transparent; color: var(--muted); }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #ff7747; outline-offset: 2px; }
+    .ad-slot { display: grid; place-items: center; margin-top: 16px; padding: 12px; border: 1px dashed #36435c; border-radius: 12px; background: rgba(28, 35, 49, 0.55); color: var(--muted); font-size: 0.76rem; text-align: center; }
+    .sidebar-ad { min-height: 180px; }
+    .banner-ad { min-height: 90px; margin-top: 20px; }
+    .ad-label { display: inline-block; margin-bottom: 4px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); font-size: 0.68rem; }
+    .footer { flex-wrap: wrap; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+    [hidden] { display: none !important; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 20px, 1240px); padding-top: 12px; }
+      .header { align-items: flex-start; }
+      .badge { max-width: 145px; text-align: center; }
+      .card { padding: 14px; }
+      .stage { min-height: 280px; }
+      #ascii-output { font-size: 5.5px; }
+    }
+  </style>
   <script src="app.js" defer></script>
 </head>
 <body>

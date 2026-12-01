@@ -1,6 +1,6 @@
 # albane.xyz
 
-موقع static لتحويل الصور إلى ASCII. التحويل كيدوز فالمتصفح، وما كاين لا backend لا dependencies خاصها installation.
+موقع static لتحويل الصور إلى ASCII. كل صفحة HTML فيها التنسيق ديالها مضمّن، والتحويل كيدوز فالمتصفح، وما كاين لا backend لا dependencies خاصها installation.
 
 ## رفع المشروع لـ GitHub Pages
 
