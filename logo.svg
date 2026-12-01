@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">albane.xyz</title>
+  <rect width="64" height="64" rx="16" fill="#ff3f00"/>
+  <path fill="#fff" d="
+    M22 11h5v5h-5z M28 11h5v5h-5z M34 11h5v5h-5z
+    M17 17h5v5h-5z M41 17h5v5h-5z
+    M17 23h5v5h-5z M41 23h5v5h-5z
+    M17 29h5v5h-5z M23 29h5v5h-5z M29 29h5v5h-5z M35 29h5v5h-5z M41 29h5v5h-5z
+    M17 35h5v5h-5z M41 35h5v5h-5z
+    M17 41h5v5h-5z M41 41h5v5h-5z
+    M17 47h5v5h-5z M41 47h5v5h-5z"/>
+  <circle cx="50" cy="14" r="2" fill="#fff" opacity=".8"/>
+  <circle cx="51" cy="52" r="1.5" fill="#fff" opacity=".65"/>
+</svg>

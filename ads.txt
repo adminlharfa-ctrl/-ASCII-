@@ -1,0 +1,3 @@
+# Add the exact ads.txt record supplied by your advertising provider after your account is approved.
+# Example format only: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Replace the example publisher ID with your real ID; do not publish the placeholder as a live record.

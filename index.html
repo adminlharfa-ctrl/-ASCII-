@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="albane.xyz — حوّل صورك إلى فن ASCII مباشرة في المتصفح وصدّرها كنص أو صورة PNG.">
+  <meta name="theme-color" content="#0c0f16">
+  <title>albane.xyz — استوديو ASCII</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="albane.xyz - الصفحة الرئيسية">
+        <img class="logo" src="logo.svg" alt="" width="36" height="36">
+        <span>albane.xyz</span>
+      </a>
+      <span class="badge">مجاني · مدعوم بالإعلانات</span>
+    </header>
+
+    <main class="grid">
+      <div>
+        <aside class="card" aria-label="إعدادات التحويل">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <strong>اختار صورة أو جرّها هنا</strong>
+            <small>PNG, JPG, WebP, GIF · أو لصق بـ Ctrl+V (حد 20MB)</small>
+          </label>
+
+          <div class="file-meta" id="file-meta" hidden>
+            <strong id="file-name"></strong>
+            <span id="file-size"></span>
+          </div>
+
+          <div class="field">
+            <label for="width-range">
+              <span>العرض (أعمدة)</span>
+              <span class="val" id="width-val">100</span>
+            </label>
+            <input id="width-range" type="range" min="40" max="180" value="100">
+          </div>
+
+          <div class="field">
+            <label for="preset-select">نمط الرموز</label>
+            <select id="preset-select">
+              <option value="classic">كلاسيكي</option>
+              <option value="detailed">تفاصيل أكثر</option>
+              <option value="blocks">مربعات</option>
+              <option value="simple">بسيط</option>
+              <option value="custom">مخصص</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="chars-input">
+              <span>الرموز</span>
+              <small>غامق ← فاتح</small>
+            </label>
+            <input id="chars-input" type="text" value="@%#*+=-:. " autocomplete="off" spellcheck="false" dir="ltr">
+          </div>
+
+          <div class="field">
+            <label for="contrast-range">
+              <span>التباين</span>
+              <span class="val"><span id="contrast-val">100</span>%</span>
+            </label>
+            <input id="contrast-range" type="range" min="50" max="180" step="5" value="100">
+          </div>
+
+          <div class="field">
+            <span class="label">خيارات</span>
+            <label class="checkbox-row" for="invert-check">
+              <span>عكس الألوان</span>
+              <input id="invert-check" type="checkbox">
+            </label>
+          </div>
+
+          <button class="ghost" id="reset-btn" type="button">إعادة الضبط</button>
+        </aside>
+
+        <div class="ad-slot sidebar-ad" id="ad-sidebar" aria-label="موضع إعلاني">
+          <div><span class="ad-label">إعلان</span><div>مكان مخصص لإعلان جانبي (300×250)</div></div>
+        </div>
+      </div>
+
+      <div>
+        <section class="card" aria-labelledby="result-heading">
+          <div class="preview-top">
+            <strong id="result-heading">النتيجة</strong>
+            <span class="dims" id="dims" hidden></span>
+          </div>
+
+          <div class="stage">
+            <div class="placeholder" id="placeholder">
+              <strong>ما كايناش صورة دابا</strong>
+              <span>حمّل أو لصق صورة باش يبان التحويل مباشرة.</span>
+            </div>
+            <pre id="ascii-output" hidden></pre>
+          </div>
+
+          <div class="actions">
+            <p id="status" role="status" aria-live="polite">واجد للبداية.</p>
+            <div class="btns">
+              <button id="copy-btn" type="button" disabled>نسخ النص</button>
+              <button id="txt-btn" type="button" disabled>تنزيل TXT</button>
+              <button class="primary" id="png-btn" type="button" disabled>تنزيل PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="ad-slot banner-ad" id="ad-bottom" aria-label="موضع إعلاني">
+          <div><span class="ad-label">إعلان</span><div>مكان مخصص لبنر إعلاني أفقي</div></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>albane.xyz — تحويل الصور إلى ASCII محلياً في المتصفح</span>
+      <nav aria-label="روابط قانونية">
+        <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a>
+      </nav>
+    </footer>
+    <canvas id="work-canvas" hidden></canvas>
+  </div>
+</body>
+</html>
