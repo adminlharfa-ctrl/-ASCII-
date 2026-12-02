@@ -24,6 +24,7 @@
   const status = $("#status");
   const canvas = $("#work-canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const translate = (key) => window.AlbaneI18n.translate(key);
 
   const PRESETS = {
     classic: "@%#*+=-:. ",
@@ -38,6 +39,18 @@
   let imageUrl = null;
   let currentText = "";
   let rafId = null;
+  let statusKey = "status.ready";
+  let pastedImage = false;
+
+  function setStatus(key) {
+    statusKey = key;
+    status.textContent = translate(key);
+  }
+
+  window.addEventListener("albane-language-change", () => {
+    setStatus(statusKey);
+    if (pastedImage) fileName.textContent = translate("file.pasted");
+  });
 
   function setExportEnabled(enabled) {
     copyBtn.disabled = txtBtn.disabled = pngBtn.disabled = !enabled;
@@ -63,7 +76,7 @@
       placeholder.hidden = false;
       dims.hidden = true;
       setExportEnabled(false);
-      status.textContent = "دخل رمز واحد على الأقل.";
+      setStatus("error.emptyChars");
       return;
     }
 
@@ -101,13 +114,13 @@
     dims.textContent = `${cols} × ${rows}`;
     dims.hidden = false;
     setExportEnabled(true);
-    status.textContent = "النتيجة واجدة.";
+    setStatus("status.done");
   }
 
   function handleFile(file) {
     if (!file) return;
     if (!validTypes.has(file.type) || file.size > MAX_FILE_SIZE) {
-      status.textContent = "اختار صورة PNG أو JPG أو WebP أو GIF أقل من 20MB.";
+      setStatus("error.fileType");
       return;
     }
 
@@ -117,7 +130,8 @@
       if (imageUrl) URL.revokeObjectURL(imageUrl);
       imageElement = image;
       imageUrl = nextUrl;
-      fileName.textContent = file.name || "صورة ملصوقة";
+      pastedImage = !file.name;
+      fileName.textContent = file.name || translate("file.pasted");
       fileSize.textContent = file.size < 1024 * 1024
         ? `${Math.max(1, Math.round(file.size / 1024))} KB`
         : `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
@@ -126,7 +140,7 @@
     };
     image.onerror = () => {
       URL.revokeObjectURL(nextUrl);
-      status.textContent = "ما قدرناش نقراو هاد الصورة.";
+      setStatus("error.readImage");
     };
     image.src = nextUrl;
   }
@@ -140,7 +154,7 @@
     link.download = "ascii-art.txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = "تحمّل ملف TXT.";
+    setStatus("status.txtDownloaded");
   }
 
   function downloadPng() {
@@ -157,7 +171,7 @@
 
     const outputContext = outputCanvas.getContext("2d");
     if (!outputContext) {
-      status.textContent = "ما قدرناش نوجد صورة PNG.";
+      setStatus("error.canvas");
       return;
     }
     outputContext.fillStyle = "#07090d";
@@ -169,7 +183,7 @@
 
     outputCanvas.toBlob((blob) => {
       if (!blob) {
-        status.textContent = "ما قدرناش نصدّرو صورة PNG.";
+        setStatus("error.png");
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -178,7 +192,7 @@
       link.download = "ascii-art.png";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status.textContent = "تحمّلت صورة PNG.";
+      setStatus("status.pngDownloaded");
     }, "image/png");
   }
 
@@ -247,9 +261,9 @@
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(currentText);
-      status.textContent = "تنسخات النتيجة.";
+      setStatus("status.copied");
     } catch {
-      status.textContent = "ما قدرناش نوصلو للحافظة؛ انسخ النص يدوياً من المعاينة.";
+      setStatus("error.clipboard");
     }
   });
   txtBtn.addEventListener("click", downloadText);

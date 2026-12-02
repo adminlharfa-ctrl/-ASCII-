@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="شروط استخدام موقع albane.xyz وأداة ASCII.">
+  <meta name="description" content="شروط استخدام موقع albane.xyz وأداة ASCII." data-i18n-content="terms.meta">
   <title>شروط الاستخدام — albane.xyz</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <style>
@@ -16,13 +16,15 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; color: var(--text); background: radial-gradient(circle at 80% 0%, rgba(255, 63, 0, 0.1), transparent 35rem), var(--bg); font-family: var(--sans); line-height: 1.5; }
     a { color: inherit; }
-    .container { width: min(1240px, calc(100% - 28px)); margin: 0 auto; padding: 20px 0 36px; }
+    .container { width: min(1240px, calc(100% - 28px)); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 max(36px, env(safe-area-inset-bottom)); }
     .header, .brand, .footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .header { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .header-tools { display: flex; align-items: center; gap: 10px; }
+    .header { flex-wrap: wrap; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .brand { justify-content: flex-start; font-size: 1.1rem; font-weight: 800; text-decoration: none; }
     .logo { display: block; width: 36px; height: 36px; flex: 0 0 36px; }
+    .language-select { min-width: 120px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font: inherit; }
     .card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
-    .legal-card { max-width: 900px; margin: 0 auto; }
+    .legal-card { max-width: 900px; margin: 0 auto; line-height: 1.75; overflow-wrap: anywhere; }
     .legal-card h1 { margin-top: 0; }
     .legal-card h2 { margin-top: 1.8rem; color: #ff7747; font-size: 1.15rem; }
     .legal-card p, .legal-card li { color: #c4cada; }
@@ -31,39 +33,49 @@
     .footer a { color: var(--muted); text-decoration: none; }
     .footer a:hover { color: var(--text); }
     @media (max-width: 520px) {
-      .container { width: min(100% - 20px, 1240px); padding-top: 12px; }
-      .header { align-items: flex-start; }
+      .container { width: min(calc(100% - 24px), 1240px); padding-top: max(12px, env(safe-area-inset-top)); }
+      .header { align-items: center; gap: 8px; }
+      .header-tools { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+      .brand { gap: 8px; font-size: 1rem; }
       .card { padding: 14px; }
     }
   </style>
 </head>
-<body>
+<body data-page-title="terms.pageTitle">
   <div class="container">
     <header class="header">
       <a class="brand" href="index.html"><img class="logo" src="logo.svg" alt="" width="36" height="36"><span>albane.xyz</span></a>
-      <a href="index.html">العودة للأداة</a>
+      <div class="header-tools">
+        <a href="index.html" data-i18n="legal.back">العودة للأداة</a>
+        <select class="language-select" id="language-select" aria-label="اللغة" data-i18n-aria-label="language.label">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
     </header>
     <main class="card legal-card">
-      <h1>شروط الاستخدام</h1>
-      <p>آخر تحديث: 1 دجنبر 2026</p>
-      <p>باستعمالك موقع albane.xyz وأداة ASCII، كتوافق على هاد الشروط. إلا ما وافقتيش عليها، ما تستعملش الخدمة.</p>
+      <h1 data-i18n="terms.heading">شروط الاستخدام</h1>
+      <p data-i18n="terms.updated">آخر تحديث: 1 دجنبر 2026</p>
+      <p data-i18n="terms.intro">باستعمالك موقع albane.xyz وأداة ASCII، كتوافق على هاد الشروط. إلا ما وافقتيش عليها، ما تستعملش الخدمة.</p>
 
-      <h2>الخدمة</h2>
-      <p>الأداة كتسمح لك تحوّل الصور إلى نص ASCII وتحمّل النتيجة بصيغة TXT أو PNG. التحويل كيدوز فالمتصفح ديالك، والنتائج كتختلف حسب الصورة والمتصفح والإعدادات.</p>
+      <h2 data-i18n="terms.service.heading">الخدمة</h2>
+      <p data-i18n="terms.service.body">الأداة كتسمح لك تحوّل الصور إلى نص ASCII وتحمّل النتيجة بصيغة TXT أو PNG. التحويل كيدوز فالمتصفح ديالك، والنتائج كتختلف حسب الصورة والمتصفح والإعدادات.</p>
 
-      <h2>مسؤوليتك على المحتوى</h2>
-      <p>خاصك تكون عندك الحقوق أو الإذن اللازم لاستعمال الصور اللي كتختارها. ما تستعملش الأداة بطريقة كتخالف القانون أو حقوق الآخرين.</p>
+      <h2 data-i18n="terms.content.heading">مسؤوليتك على المحتوى</h2>
+      <p data-i18n="terms.content.body">خاصك تكون عندك الحقوق أو الإذن اللازم لاستعمال الصور اللي كتختارها. ما تستعملش الأداة بطريقة كتخالف القانون أو حقوق الآخرين.</p>
 
-      <h2>التوفر وحدود المسؤولية</h2>
-      <p>الخدمة مقدمة كما هي، بلا ضمان أنها غادي تبقى متوفرة بلا انقطاع أو أنها غادي تلائم كل استعمال. كنحاولو نخليوها خدامة، ولكن ما كنضمنوش خلوها من الأخطاء. استعمل النتائج اللي كتصدّرها على مسؤوليتك.</p>
+      <h2 data-i18n="terms.liability.heading">التوفر وحدود المسؤولية</h2>
+      <p data-i18n="terms.liability.body">الخدمة مقدمة كما هي، بلا ضمان أنها غادي تبقى متوفرة بلا انقطاع أو أنها غادي تلائم كل استعمال. كنحاولو نخليوها خدامة، ولكن ما كنضمنوش خلوها من الأخطاء. استعمل النتائج اللي كتصدّرها على مسؤوليتك.</p>
 
-      <h2>التغييرات</h2>
-      <p>يمكن نحدّثو هاد الشروط ملي تتغير الخدمة أو المتطلبات القانونية. استمرارك فاستعمال الأداة من بعد نشر التغييرات كيعني قبولك بالنسخة الجديدة.</p>
+      <h2 data-i18n="terms.changes.heading">التغييرات</h2>
+      <p data-i18n="terms.changes.body">يمكن نحدّثو هاد الشروط ملي تتغير الخدمة أو المتطلبات القانونية. استمرارك فاستعمال الأداة من بعد نشر التغييرات كيعني قبولك بالنسخة الجديدة.</p>
 
-      <h2>التواصل</h2>
-      <p>لأي استفسار، تواصل مع مالك الموقع عبر وسيلة التواصل المنشورة فالموقع المستضيف.</p>
+      <h2 data-i18n="terms.contact.heading">التواصل</h2>
+      <p data-i18n="terms.contact.body">لأي استفسار، تواصل مع مالك الموقع عبر وسيلة التواصل المنشورة فالموقع المستضيف.</p>
     </main>
-    <footer class="footer"><span>albane.xyz</span><nav><a href="privacy.html">سياسة الخصوصية</a></nav></footer>
+    <footer class="footer"><span>albane.xyz</span><nav><a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a></nav></footer>
   </div>
+  <script src="i18n.js" defer></script>
 </body>
 </html>
